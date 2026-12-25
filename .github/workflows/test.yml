@@ -1,0 +1,24 @@
+name: Tes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Khusus salinan CI meowlabsid: pemicu manual, tidak ada di file asli PR #3.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      # --ignore-scripts: tes tidak butuh unduhan Chromium Puppeteer.
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
